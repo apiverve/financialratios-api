@@ -64,11 +64,14 @@ class FinancialratiosData {
   String? filingType;
   String? filingDate;
   String? periodEnd;
+  String? periodType;
   FinancialratiosDataProfitability? profitability;
   FinancialratiosDataLiquidity? liquidity;
   FinancialratiosDataLeverage? leverage;
   FinancialratiosDataEfficiency? efficiency;
   FinancialratiosDataCashflow? cashFlow;
+  String? cashFlowPeriod;
+  String? ratiosPeriod;
   FinancialratiosDataPershare? perShare;
   FinancialratiosDataValuation? valuation;
 
@@ -81,11 +84,14 @@ class FinancialratiosData {
     this.filingType,
     this.filingDate,
     this.periodEnd,
+    this.periodType,
     this.profitability,
     this.liquidity,
     this.leverage,
     this.efficiency,
     this.cashFlow,
+    this.cashFlowPeriod,
+    this.ratiosPeriod,
     this.perShare,
     this.valuation,
   });
@@ -99,18 +105,22 @@ class FinancialratiosData {
       filingType: json['filingType'],
       filingDate: json['filingDate'],
       periodEnd: json['periodEnd'],
+      periodType: json['periodType'],
       profitability: json['profitability'] != null ? FinancialratiosDataProfitability.fromJson(json['profitability']) : null,
       liquidity: json['liquidity'] != null ? FinancialratiosDataLiquidity.fromJson(json['liquidity']) : null,
       leverage: json['leverage'] != null ? FinancialratiosDataLeverage.fromJson(json['leverage']) : null,
       efficiency: json['efficiency'] != null ? FinancialratiosDataEfficiency.fromJson(json['efficiency']) : null,
       cashFlow: json['cashFlow'] != null ? FinancialratiosDataCashflow.fromJson(json['cashFlow']) : null,
+      cashFlowPeriod: json['cashFlowPeriod'],
+      ratiosPeriod: json['ratiosPeriod'],
       perShare: json['perShare'] != null ? FinancialratiosDataPershare.fromJson(json['perShare']) : null,
       valuation: json['valuation'] != null ? FinancialratiosDataValuation.fromJson(json['valuation']) : null,
     );
 }
 
 class FinancialratiosDataProfitability {
-  dynamic grossMargin;
+  num? grossMargin;
+  bool? grossMarginDerived;
   num? operatingMargin;
   num? netMargin;
   num? returnOnEquity;
@@ -118,6 +128,7 @@ class FinancialratiosDataProfitability {
 
   FinancialratiosDataProfitability({
     this.grossMargin,
+    this.grossMarginDerived,
     this.operatingMargin,
     this.netMargin,
     this.returnOnEquity,
@@ -126,6 +137,7 @@ class FinancialratiosDataProfitability {
 
   factory FinancialratiosDataProfitability.fromJson(Map<String, dynamic> json) => FinancialratiosDataProfitability(
       grossMargin: json['grossMargin'],
+      grossMarginDerived: json['grossMarginDerived'],
       operatingMargin: json['operatingMargin'],
       netMargin: json['netMargin'],
       returnOnEquity: json['returnOnEquity'],
@@ -175,7 +187,7 @@ class FinancialratiosDataLeverage {
 class FinancialratiosDataEfficiency {
   num? assetTurnover;
   num? inventoryTurnover;
-  dynamic receivablesTurnover;
+  num? receivablesTurnover;
 
   FinancialratiosDataEfficiency({
     this.assetTurnover,
@@ -240,6 +252,9 @@ class FinancialratiosDataValuation {
   num? trailingRevenue;
   num? trailingNetIncome;
   String? trailingBasis;
+  num? trailingReturnOnEquity;
+  num? trailingReturnOnAssets;
+  num? trailingAssetTurnover;
 
   FinancialratiosDataValuation({
     this.priceAsOf,
@@ -252,6 +267,9 @@ class FinancialratiosDataValuation {
     this.trailingRevenue,
     this.trailingNetIncome,
     this.trailingBasis,
+    this.trailingReturnOnEquity,
+    this.trailingReturnOnAssets,
+    this.trailingAssetTurnover,
   });
 
   factory FinancialratiosDataValuation.fromJson(Map<String, dynamic> json) => FinancialratiosDataValuation(
@@ -265,6 +283,9 @@ class FinancialratiosDataValuation {
       trailingRevenue: json['trailingRevenue'],
       trailingNetIncome: json['trailingNetIncome'],
       trailingBasis: json['trailingBasis'],
+      trailingReturnOnEquity: json['trailingReturnOnEquity'],
+      trailingReturnOnAssets: json['trailingReturnOnAssets'],
+      trailingAssetTurnover: json['trailingAssetTurnover'],
     );
 }
 
