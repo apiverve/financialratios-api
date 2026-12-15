@@ -119,8 +119,10 @@ print(result)
     "filingType": "10-K",
     "filingDate": "2026-10-07",
     "periodEnd": "2026-08-30",
+    "periodType": "annual",
     "profitability": {
-      "grossMargin": null,
+      "grossMargin": 12.82,
+      "grossMarginDerived": true,
       "operatingMargin": 3.85,
       "netMargin": 3.04,
       "returnOnEquity": 25.77,
@@ -140,7 +142,7 @@ print(result)
     "efficiency": {
       "assetTurnover": 3.4,
       "inventoryTurnover": 13.68,
-      "receivablesTurnover": null
+      "receivablesTurnover": 76.57
     },
     "cashFlow": {
       "freeCashFlow": 9382000000,
@@ -148,22 +150,27 @@ print(result)
       "operatingCashFlowMargin": 5.22,
       "capexToRevenue": 2.12
     },
+    "cashFlowPeriod": "annual",
+    "ratiosPeriod": "annual",
     "perShare": {
       "eps": 20.76,
       "bookValuePerShare": 80.5599,
       "freeCashFlowPerShare": 21.1103
     },
     "valuation": {
-      "priceAsOf": "2026-11-05T21:00:00.000Z",
-      "marketCap": 473576966930,
-      "priceToEarnings": 51.33,
-      "earningsYield": 1.95,
-      "priceToSales": 1.56,
-      "priceToBook": 13.23,
+      "priceAsOf": "2026-12-09T20:48:56.548Z",
+      "marketCap": 481274442570,
+      "priceToEarnings": 52.17,
+      "earningsYield": 1.92,
+      "priceToSales": 1.59,
+      "priceToBook": 13.44,
       "trailingEps": 20.76,
       "trailingRevenue": 303154000000,
       "trailingNetIncome": 9226000000,
-      "trailingBasis": "annual"
+      "trailingBasis": "annual",
+      "trailingReturnOnEquity": 25.77,
+      "trailingReturnOnAssets": 10.36,
+      "trailingAssetTurnover": 3.4
     }
   }
 }
