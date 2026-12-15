@@ -25,21 +25,24 @@ declare module '@apiverve/financialratios' {
 
 
   interface FinancialRatiosData {
-      ticker:        null | string;
-      company:       null | string;
-      cik:           null | string;
-      fiscalYear:    number | null;
-      fiscalQuarter: number | null;
-      filingType:    null | string;
-      filingDate:    Date | null;
-      periodEnd:     Date | null;
-      profitability: Profitability;
-      liquidity:     Liquidity;
-      leverage:      Leverage;
-      efficiency:    Efficiency;
-      cashFlow:      CashFlow;
-      perShare:      PerShare;
-      valuation:     Valuation;
+      ticker:         null | string;
+      company:        null | string;
+      cik:            null | string;
+      fiscalYear:     number | null;
+      fiscalQuarter:  number | null;
+      filingType:     null | string;
+      filingDate:     Date | null;
+      periodEnd:      Date | null;
+      periodType:     null | string;
+      profitability:  Profitability;
+      liquidity:      Liquidity;
+      leverage:       Leverage;
+      efficiency:     Efficiency;
+      cashFlow:       CashFlow;
+      cashFlowPeriod: null | string;
+      ratiosPeriod:   null | string;
+      perShare:       PerShare;
+      valuation:      Valuation;
   }
   
   interface CashFlow {
@@ -52,7 +55,7 @@ declare module '@apiverve/financialratios' {
   interface Efficiency {
       assetTurnover:       number | null;
       inventoryTurnover:   number | null;
-      receivablesTurnover: null;
+      receivablesTurnover: number | null;
   }
   
   interface Leverage {
@@ -75,24 +78,28 @@ declare module '@apiverve/financialratios' {
   }
   
   interface Profitability {
-      grossMargin:     null;
-      operatingMargin: number | null;
-      netMargin:       number | null;
-      returnOnEquity:  number | null;
-      returnOnAssets:  number | null;
+      grossMargin:        number | null;
+      grossMarginDerived: boolean | null;
+      operatingMargin:    number | null;
+      netMargin:          number | null;
+      returnOnEquity:     number | null;
+      returnOnAssets:     number | null;
   }
   
   interface Valuation {
-      priceAsOf:         Date | null;
-      marketCap:         number | null;
-      priceToEarnings:   number | null;
-      earningsYield:     number | null;
-      priceToSales:      number | null;
-      priceToBook:       number | null;
-      trailingEps:       number | null;
-      trailingRevenue:   number | null;
-      trailingNetIncome: number | null;
-      trailingBasis:     null | string;
+      priceAsOf:              Date | null;
+      marketCap:              number | null;
+      priceToEarnings:        number | null;
+      earningsYield:          number | null;
+      priceToSales:           number | null;
+      priceToBook:            number | null;
+      trailingEps:            number | null;
+      trailingRevenue:        number | null;
+      trailingNetIncome:      number | null;
+      trailingBasis:          null | string;
+      trailingReturnOnEquity: number | null;
+      trailingReturnOnAssets: number | null;
+      trailingAssetTurnover:  number | null;
   }
 
   export default class financialratiosWrapper {
