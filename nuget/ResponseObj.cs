@@ -56,6 +56,9 @@ namespace APIVerve.API.FinancialRatios
         [JsonProperty("periodEnd")]
         public DateTimeOffset? PeriodEnd { get; set; }
 
+        [JsonProperty("periodType")]
+        public string PeriodType { get; set; }
+
         [JsonProperty("profitability")]
         public Profitability Profitability { get; set; }
 
@@ -70,6 +73,12 @@ namespace APIVerve.API.FinancialRatios
 
         [JsonProperty("cashFlow")]
         public CashFlow CashFlow { get; set; }
+
+        [JsonProperty("cashFlowPeriod")]
+        public string CashFlowPeriod { get; set; }
+
+        [JsonProperty("ratiosPeriod")]
+        public string RatiosPeriod { get; set; }
 
         [JsonProperty("perShare")]
         public PerShare PerShare { get; set; }
@@ -102,7 +111,7 @@ namespace APIVerve.API.FinancialRatios
         public double? InventoryTurnover { get; set; }
 
         [JsonProperty("receivablesTurnover")]
-        public object ReceivablesTurnover { get; set; }
+        public double? ReceivablesTurnover { get; set; }
     }
 
     public partial class Leverage
@@ -147,7 +156,10 @@ namespace APIVerve.API.FinancialRatios
     public partial class Profitability
     {
         [JsonProperty("grossMargin")]
-        public object GrossMargin { get; set; }
+        public double? GrossMargin { get; set; }
+
+        [JsonProperty("grossMarginDerived")]
+        public bool? GrossMarginDerived { get; set; }
 
         [JsonProperty("operatingMargin")]
         public double? OperatingMargin { get; set; }
@@ -193,6 +205,15 @@ namespace APIVerve.API.FinancialRatios
 
         [JsonProperty("trailingBasis")]
         public string TrailingBasis { get; set; }
+
+        [JsonProperty("trailingReturnOnEquity")]
+        public double? TrailingReturnOnEquity { get; set; }
+
+        [JsonProperty("trailingReturnOnAssets")]
+        public double? TrailingReturnOnAssets { get; set; }
+
+        [JsonProperty("trailingAssetTurnover")]
+        public double? TrailingAssetTurnover { get; set; }
     }
 
     public partial class Premium
